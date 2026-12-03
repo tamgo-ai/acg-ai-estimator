@@ -124,11 +124,22 @@ export interface Rule {
     /** Flat dollars (sublet, materials). */
     amount?: number | null;
   };
-  /** Where the hours come from. `placeholder` values must be calibrated before use. */
-  hoursBasis: "placeholder" | "published" | "history";
+  /** Where the hours come from. `placeholder` values must be calibrated before use; `shop` = set by the shop's senior estimator. */
+  hoursBasis: "placeholder" | "published" | "history" | "shop";
   justification: string;
   source: RuleSource;
   /** A senior estimator has signed off on this rule. */
+  verified: boolean;
+}
+
+export interface Citation {
+  /** Document or library source the requirement comes from. */
+  documentId: string;
+  documentTitle: string;
+  page: number | null;
+  /** Short verbatim extract, kept with the RO as evidence. */
+  quote: string;
+  /** True when the quote was found in the document's own text by the code, not just asserted by the model. */
   verified: boolean;
 }
 
@@ -157,6 +168,8 @@ export interface Finding {
   /** Number of past outcomes behind payProbability. */
   payEvidence: number;
   priority: number;
+  /** OEM / library evidence attached by the AI review. */
+  citation?: Citation;
 }
 
 export interface AuditResult {

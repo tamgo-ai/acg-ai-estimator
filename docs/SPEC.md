@@ -22,6 +22,8 @@ Límites de diseño:
 | Horas sugeridas en la regla | Horas con origen declarado: `published`, `history` o `placeholder` | No presentar un tiempo por defecto como si fuera publicado |
 | Aprobación por línea | Aprobación por línea + confirmación de que la operación se realiza antes de copiar el supplement | El sistema no debe facilitar cobrar trabajo no hecho |
 | Módulo dentro del Centro de Comando | Repo propio con el motor como librería pura, sin dependencias de UI ni de base de datos | Se puede probar, versionar y enchufar al CRM o al RPA de CCC |
+| La IA propone citando la página | La IA cita una frase literal y el código la busca en el texto del PDF; si no está, se descarta | Una cita inventada no puede llegar al estimador |
+| La IA valora sus hallazgos | La IA nunca pone horas ni dólares | El precio sale de la base de CCC o del tiempo firmado por el taller |
 
 ## Entrada del RO
 
@@ -52,12 +54,13 @@ Ver `README.md`, sección "Cómo decide". Formato de regla en `src/engine/types.
 
 ## Fases y criterios de aceptación
 
-| Fase | Qué | Criterio |
-| --- | --- | --- |
-| 0. Datos | Parsear 200 ROs cerrados con sus supplements | Cuadre de totales en ≥ 95 % de los ROs |
-| 1. Auditor | Motor, reglas, pantalla (v0.1) | `npm run mine` sobre 50 ROs: recall ≥ 70 % de las líneas de supplement que alguna regla cubre |
-| 2. Persistencia e IA | Supabase, procedimientos OEM adjuntos, pasada de Claude con cita obligatoria | Ningún hallazgo sin fuente; un estimador sénior descarta < 30 % de lo propuesto en 30 ROs |
-| 3. Aprendizaje | Registro de resultados, probabilidad de pago real, panel por taller, estimador y aseguradora | 4 semanas de datos de pago por regla y aseguradora |
+| Fase | Qué | Estado | Criterio |
+| --- | --- | --- | --- |
+| 0. Datos | Parsear 200 ROs cerrados con sus supplements | Pendiente de datos | Cuadre de totales en ≥ 95 % de los ROs |
+| 1. Auditor | Motor, reglas, pantalla | Construido | Recall ≥ 70 % de las líneas de supplement que alguna regla cubre, sobre 50 ROs |
+| 2. Guardado e IA | Almacén, procedimientos OEM, biblioteca, pasada de Claude con cita verificada | Construido; IA sin ejecutar contra la API | Ningún hallazgo sin cita encontrada en el documento; un estimador sénior descarta < 30 % de lo propuesto en 30 ROs |
+| 3. Aprendizaje | Pagos, probabilidad de pago real, rendimiento por regla y aseguradora, firma de reglas | Construido | 4 semanas de datos de pago por regla y aseguradora |
+| 4. Producción | Login, Supabase, carpeta vigilada o RPA de CCC ONE | Pendiente | Un taller piloto usándolo a diario |
 
 Métrica única: dólares adicionales pagados por RO frente a la media de los 6 meses anteriores.
 
