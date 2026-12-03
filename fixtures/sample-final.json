@@ -1,0 +1,29 @@
+{
+  "header": {
+    "roNumber": "DEMO-1001",
+    "version": "S02",
+    "vin": null,
+    "year": 2022,
+    "make": "BMW",
+    "model": "330i",
+    "insurer": "Demo Mutual",
+    "shop": "ACG Demo",
+    "laborRates": { "body": 68, "paint": 68, "mech": 135, "frame": 85, "glass": 68 },
+    "paintMaterialRate": 46,
+    "flags": { "blindSpot": true }
+  },
+  "lines": [
+    { "lineNo": 1, "section": "REAR BUMPER", "op": "R&I", "description": "R&I bumper cover", "laborHours": 1.8, "laborType": "body" },
+    { "lineNo": 2, "section": "REAR BUMPER", "op": "Repl", "description": "LT Side bracket", "partNumber": "DEMO-51127", "partPrice": 38.5, "laborHours": 0.2, "laborType": "body" },
+    { "lineNo": 3, "section": "QUARTER PANEL", "op": "Repl", "description": "LT Quarter panel", "partNumber": "DEMO-41007", "partPrice": 1450.0, "laborHours": 18.5, "paintHours": 3.4, "laborType": "body" },
+    { "lineNo": 4, "section": "QUARTER PANEL", "op": "R&I", "description": "LT Quarter glass", "laborHours": 1.2, "laborType": "glass" },
+    { "lineNo": 5, "section": "REAR DOOR", "op": "Rpr", "description": "LT Rear door shell", "laborHours": 3.0, "paintHours": 2.6, "laborType": "body" },
+    { "lineNo": 6, "section": "MISCELLANEOUS OPERATIONS", "op": "Subl", "description": "Pre-repair scan", "amount": 150.0, "laborType": "sublet" },
+    { "lineNo": 7, "section": "MISCELLANEOUS OPERATIONS", "op": "Subl", "description": "Post-repair scan", "amount": 150.0, "laborType": "sublet" },
+    { "lineNo": 8, "section": "MISCELLANEOUS OPERATIONS", "op": "Subl", "description": "Calibrate blind spot sensors", "amount": 350.0, "laborType": "sublet" },
+    { "lineNo": 9, "section": "FRONT DOOR", "op": "Blnd", "description": "LT Front door outer panel", "paintHours": 1.3, "laborType": "paint" },
+    { "lineNo": 10, "section": "QUARTER PANEL", "op": "Other", "description": "Corrosion protection / cavity wax", "laborHours": 0.5, "laborType": "body" },
+    { "lineNo": 11, "section": "QUARTER PANEL", "op": "Other", "description": "Seam sealer", "laborHours": 0.5, "laborType": "body" },
+    { "lineNo": 12, "section": "QUARTER PANEL", "op": "Repl", "description": "LT Wheelhouse liner retainer kit", "partNumber": "DEMO-07147", "partPrice": 22.4, "laborType": "body" }
+  ]
+}
